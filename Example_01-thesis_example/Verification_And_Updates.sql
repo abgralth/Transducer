@@ -27,23 +27,23 @@ ORDER BY ssn;
 /* UPDATES */
 /* INSERT FROM SOURCE */
 /* BASIC NEW INSERT */
-INSERT INTO transducer._PERSON VALUES ('ssn4', 'emp4', 'Jitte', 'hdate4', 'phone41', 'mail42', 'dep1', 'ssn1');
+INSERT INTO transducer._PERSON VALUES ('ssn4', 'emp4', 'Jitte', 'hdate4', 'phone41', 'mail42', 'dep1', 'emp1');
 
 /* MVD RELATED INSERTS (see how adding those two tuples lead to the creation of a fourth one with phone12,mail12) */
-INSERT INTO transducer._PERSON VALUES ('ssn1', 'emp1', 'June', 'hdate1', 'phone12', 'mail11', 'dep1', 'ssn1');
-INSERT INTO transducer._PERSON VALUES ('ssn1', 'emp1', 'June', 'hdate1', 'phone11', 'mail12', 'dep1', 'ssn1');
+INSERT INTO transducer._PERSON VALUES ('ssn1', 'emp1', 'June', 'hdate1', 'phone12', 'mail11', 'dep1', 'emp1');
+INSERT INTO transducer._PERSON VALUES ('ssn1', 'emp1', 'June', 'hdate1', 'phone11', 'mail12', 'dep1', 'emp1');
 
 
 /*INCORRECT UPDATE VIOLATING THE MVD ssn->>phone and ssn->>email */
-INSERT INTO transducer._PERSON VALUES ('ssn4', 'emp4', 'Jnope', 'hdate4', 'phone42', 'mail42', 'dep1', 'ssn1');
+INSERT INTO transducer._PERSON VALUES ('ssn4', 'emp4', 'Jnope', 'hdate4', 'phone42', 'mail42', 'dep1', 'emp1');
 /*INCORRECT UPDATE VIOLATING THE CFD empid->dep */
-INSERT INTO transducer._PERSON VALUES ('ssn4', 'emp4', 'Jitte', 'hdate4', 'phone41', 'mail42', 'dep2', 'ssn2');
+INSERT INTO transducer._PERSON VALUES ('ssn4', 'emp4', 'Jitte', 'hdate4', 'phone41', 'mail42', 'dep2', 'emp2');
 /*INCORRECT UPDATE VIOLATING THE CFD dep->manager */
-INSERT INTO transducer._PERSON VALUES ('ssn4', 'emp4', 'Jitte', 'hdate4', 'phone41', 'mail42', 'dep1', 'ssn2');
+INSERT INTO transducer._PERSON VALUES ('ssn4', 'emp4', 'Jitte', 'hdate4', 'phone41', 'mail42', 'dep1', 'emp2');
 /*INCORRECT UPDATE VIOLATING THE CFD empid->hdate */
-INSERT INTO transducer._PERSON VALUES ('ssn4', 'emp4', 'Jitte', 'hdate5', 'phone41', 'mail42', 'dep1', 'ssn1');
+INSERT INTO transducer._PERSON VALUES ('ssn4', 'emp4', 'Jitte', 'hdate5', 'phone41', 'mail42', 'dep1', 'emp1');
 /*INCORRECT UPDATE VIOLATING THE INC managerCssn */
-INSERT INTO transducer._PERSON VALUES ('ssn5', 'emp5', 'Joff', 'hdate5', 'phone51', 'mail51', 'dep3', 'ssn6');
+INSERT INTO transducer._PERSON VALUES ('ssn5', 'emp5', 'Joff', 'hdate5', 'phone51', 'mail51', 'dep3', 'emp6');
 
 /* DELETE FROM SOURCE */
 
@@ -91,7 +91,7 @@ INSERT INTO transducer._P VALUES ('ssn7', 'Jad');
 INSERT INTO transducer._PE VALUES ('ssn7', 'emp7');
 INSERT INTO transducer._PE_HDATE VALUES ('emp7', 'hdate7');
 INSERT INTO transducer._PED VALUES ('ssn7', 'emp7');
-INSERT INTO transducer._DEPT_MANAGER VALUES ('dep2', 'ssn7');
+INSERT INTO transducer._DEPT_MANAGER VALUES ('dep2', 'emp7');
 INSERT INTO transducer._PED_DEPT VALUES ('emp7', 'dep2');
 INSERT INTO transducer._PERSON_PHONE VALUES ('ssn7', 'phone71');
 INSERT INTO transducer._PERSON_EMAIL VALUES ('ssn7', 'mail71');
@@ -104,7 +104,7 @@ INSERT INTO transducer._P VALUES ('ssn8', 'Jund');
 INSERT INTO transducer._PE VALUES ('ssn8', 'emp8');
 INSERT INTO transducer._PE_HDATE VALUES ('emp8', 'hdate8');
 INSERT INTO transducer._PED VALUES ('ssn8', 'emp8');
-INSERT INTO transducer._DEPT_MANAGER VALUES ('dep3', 'ssn8');
+INSERT INTO transducer._DEPT_MANAGER VALUES ('dep3', 'emp8');
 INSERT INTO transducer._PED_DEPT VALUES ('emp8', 'dep3');
 INSERT INTO transducer._PERSON_PHONE VALUES ('ssn8', 'phone81');
 INSERT INTO transducer._PERSON_EMAIL VALUES ('ssn8', 'mail81');
