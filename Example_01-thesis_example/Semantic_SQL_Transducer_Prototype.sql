@@ -90,16 +90,16 @@ BEGIN
    IF (NEW.manager IS NULL) THEN
       RETURN NEW;
    END IF;
-   IF(NEW.manager = NEW.ssn) THEN
+   IF(NEW.manager = NEW.empid) THEN
       RETURN NEW;
    END IF;
    IF EXISTS (SELECT DISTINCT NEW.manager 
             FROM transducer._person
          EXCEPT(
-         SELECT ssn AS manager
+         SELECT empid AS manager
          FROM transducer._person
          UNION
-         SELECT NEW.ssn as manager)) THEN
+         SELECT NEW.empid as manager)) THEN
          RAISE EXCEPTION 'THIS ADDED VALUES VIOLATE THE INC1 CONSTRAINT';
       RETURN NULL;
    ELSE
@@ -208,7 +208,7 @@ EXECUTE FUNCTION transducer.check_PERSON_ind_fn_1();
 
 
 INSERT INTO transducer._PERSON (ssn, empid, name, hdate, phone, email, dept, manager) VALUES
-('ssn1', 'emp1', 'June', 'hdate1', 'phone11', 'mail11', 'dep1', 'ssn1'),
+('ssn1', 'emp1', 'June', 'hdate1', 'phone11', 'mail11', 'dep1', 'emp1'),
 ('ssn2', 'emp2', 'Jovial', 'hdate2', 'phone21', 'mail21', NULL, NULL),
 ('ssn3', NULL, 'Jord', NULL, 'phone31', 'mail31', NULL, NULL)
 ;
@@ -291,7 +291,7 @@ ALTER TABLE transducer._PED_DEPT
 ADD FOREIGN KEY (dept) REFERENCES transducer._DEPT_MANAGER(dept);
 
 ALTER TABLE transducer._DEPT_MANAGER
-ADD FOREIGN KEY (manager) REFERENCES transducer._P(ssn);
+ADD FOREIGN KEY (manager) REFERENCES transducer._PE(empid);
 
 ALTER TABLE transducer._PERSON_PHONE 
 ADD FOREIGN KEY (ssn) REFERENCES transducer._P(ssn);
@@ -2038,7 +2038,4 @@ CREATE TRIGGER target_DELETE_trigger_8
 AFTER INSERT ON transducer._PERSON_EMAIL_DELETE_JOIN
 FOR EACH ROW
 EXECUTE FUNCTION transducer.target_DELETE_fn();
-
-
-
 
